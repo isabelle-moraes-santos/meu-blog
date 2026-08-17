@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Isabelle Moraes | Blog Stranger Things</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #08070b;
+            color: #d1d5db;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* Navegação Fixa Superior */
+        nav {
+            position: sticky;
+            top: 0;
+            background-color: #08070b;
+            border-bottom: 2px solid #ff0015;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .nav-logo {
+            color: #ff0015;
+            font-weight: bold;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-links a {
+            color: #d1d5db;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff0015;
+        }
+
+        /* Cabeçalho do Blog com Neon */
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: radial-gradient(circle at top, #260508 0%, #08070b 80%);
+        }
+
+        header h1 {
+            color: #ff0015;
+            font-size: 3.2rem;
+            font-family: 'Georgia', serif;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            animation: piscarNeon 2s infinite alternate;
+        }
+
+        @keyframes piscarNeon {
+            0%, 100% {
+                text-shadow: 0 0 10px #ff0015, 0 0 20px #ff0015, 0 0 30px #ff0015;
+                opacity: 1;
+            }
+            50% {
+                text-shadow: 0 0 2px #ff0015;
+                opacity: 0.6;
+            }
+            70% {
+                text-shadow: 0 0 15px #ff0015, 0 0 25px #ff0015;
+                opacity: 0.9;
+            }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Luzes Piscando Estilo Joyce */
+        .luzes-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .luz {
+            width: 15px;
+            height: 25px;
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+
+        .luz-vermelha { background-color: #ff0015; animation: piscarLuz 1s infinite alternate; }
+        .luz-amarela { background-color: #ffcc00; animation: piscarLuz 1.4s infinite alternate 0.2s; }
+        .luz-azul { background-color: #0099ff; animation: piscarLuz 0.8s infinite alternate 0.4s; }
+        .luz-verde { background-color: #00ff66; animation: piscarLuz 1.2s infinite alternate 0.6s; }
+
+        @keyframes piscarLuz {
+            0% { opacity: 0.2; box-shadow: none; }
+            100% { opacity: 1; box-shadow: 0 0 12px currentColor; }
+        }
+
+        /* Banner Principal com Imagem */
+        .main-banner img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            border: 2px solid #ff0015;
+            box-shadow: 0 0 15px rgba(255, 0, 21, 0.4);
+            margin-bottom: 40px;
+        }
+
+        /* Estilo dos Posts e Seções */
+        section {
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            color: #ffffff;
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #ff0015;
+            text-transform: uppercase;
+        }
+
+        .post {
+            background-color: #121118;
+            border: 1px solid #282536;
+            border-left: 4px solid #ff0015;
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .post h3 {
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .post-meta {
+            color: #ff0015;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+        }
+
+        /* Nova Seção: Quiz */
+        .quiz-box {
+            background-color: #180509;
+            border: 1px dashed #ff0015;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .quiz-btn {
+            background-color: #ff0015;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            margin-top: 15px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Rodapé */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #666;
+            border-top: 1px solid #1a1824;
+            background-color: #050407;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Menu de Navegação SPO (Single Page) -->
+    <nav>
+        <div class="nav-logo">Isabelle Moraes</div>
+        <div class="nav-links">
+            <a href="#posts">Posts</a>
+            <a href="#teorias">Teorias</a>
+            <a href="#interativo">Quiz</a>
+            <a href="#sobre">Sobre</a>
+        </div>
+    </nav>
+
+    <header>
+        <h1>Isabelle Moraes</h1>
+        <p>Diário do Mundo Invertido • Hawkins, Indiana</p>
+    </header>
+
+    <div class="container">
+
+        <!-- Luzes Piscando -->
+        <div class="luzes-container">
+            <div class="luz luz-vermelha"></div>
+            <div class="luz luz-amarela"></div>
+            <div class="luz luz-azul"></div>
+            <div class="luz luz-verde"></div>
+            <div class="luz luz-vermelha"></div>
+            <div class="luz luz-amarela"></div>
+        </div>
+
+        <!-- Banner com Imagem Principal -->
+        <div class="main-banner">
+            <img src="https://via.placeholder.com/900x400/120305/ff0015?text=Cole+o+link+da+sua+imagem+aqui" alt="Stranger Things Banner">
+        </div>
+
+        <!-- Seção de Posts -->
+        <section id="posts">
+            <h2 class="section-title">Últimas Análises</h2>
+
+            <article class="post">
+                <h3>O Poder da Música Contra o Mundo Invertido</h3>
+                <div class="post-meta">Publicado por Isabelle Moraes</div>
+                <p>De Kate Bush até The Clash, entenda como as faixas musicais funcionam como o escudo definitivo dos personagens contra o domínio psíquico do Vecna.</p>
+            </article>
+
+            <article class="post">
+                <h3>Evolução dos Personagens: Do Porão de Mike ao Caos</h3>
+                <div class="post-meta">Publicado por Isabelle Moraes</div>
+                <p>Análise detalhada do crescimento e da maturação do grupo de amigos ao longo de cada temporada da série.</p>
+            </article>
+        </section>
+
+        <!-- Seção de Teorias -->
+        <section id="teorias">
+            <h2 class="section-title">Central de Teorias</h2>
+
+            <article class="post">
+                <h3>O que esperar da Origem do Mundo Invertido?</h3>
+                <div class="post-meta">Publicado por Isabelle Moraes</div>
+                <p>Será que a dimensão paralela sempre esteve lá ou foi criada em um momento específico? Confira as principais hipóteses discutidas pelos fãs.</p>
+            </article>
+        </section>
+
+        <!-- Seção Interativa / Quiz -->
+        <section id="interativo">
+            <h2 class="section-title">Espaço Interativo</h2>
+            <div class="quiz-box">
+                <h3>Qual Personagem de Stranger Things Você Seria?</h3>
+                <p>Responda às perguntas e descubra se sua personalidade combina mais com a Eleven, com o Dustin ou com o Steve Harrington!</p>
+                <button class="quiz-btn">Iniciar Quiz</button>
+            </div>
+        </section>
+
+        <!-- Seção Sobre a Autora -->
+        <section id="sobre">
+            <h2 class="section-title">Sobre a Autora</h2>
+            <div class="post">
+                <p>Oi! Eu sou a <strong>Isabelle Moraes</strong>. Criei este espaço para centralizar todas as minhas análises, curiosidades e teorias sobre Stranger Things e o universo fascinante dos anos 80.</p>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; Blog da Isabelle Moraes — Single Page Application (SPO) dedicado a Stranger Things.</p>
+    </footer>
+
+</body>
+</html>
